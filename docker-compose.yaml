@@ -1,0 +1,13 @@
+services:
+  ghidra-novnc:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ghidra-novnc-img
+    ports:
+      - "6080:6080"
+    volumes:
+      - ./ghidra-projects:/home/ghidra/projects
+      - ./start.sh:/start.sh
+      - ./run_ghidra.sh:/run_ghidra.sh
+    restart: "unless-stopped"
